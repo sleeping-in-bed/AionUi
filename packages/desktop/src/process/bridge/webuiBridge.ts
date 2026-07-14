@@ -21,7 +21,10 @@ import {
   getDesktopWebUIStatus,
   setDesktopWebUIInitialPassword,
 } from '@process/utils/webuiConfig';
-import { enforceConfiguredAdminCredentials, resolveConfiguredAdminCredentials } from '../../../../web-cli/src/adminCredentials.js';
+import {
+  enforceConfiguredAdminCredentials,
+  resolveConfiguredAdminCredentials,
+} from '../../../../web-cli/src/adminCredentials.js';
 
 type AdminUsernameResult = { username?: string };
 

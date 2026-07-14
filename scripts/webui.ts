@@ -394,7 +394,6 @@ async function main(): Promise<void> {
     console.log(`Login username: ${configuredAdmin.username}`);
     console.log('Login password: configured from .env via AIONUI_ADMIN_PASSWORD');
   } else {
-
     // If SQLite has no admin yet (fresh install), seed one via backend and print
     // the plaintext credentials. Mirrors webuiBridge.ts:maybeSeedInitialPassword
     // for the Electron path — SQLite is now the single source of truth.

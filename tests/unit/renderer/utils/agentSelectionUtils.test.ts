@@ -5,10 +5,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import {
-  getAgentPreferenceKey,
-  getCustomAgentDefaultMode,
-} from '@/renderer/pages/guid/hooks/agentSelectionUtils';
+import { getAgentPreferenceKey, getCustomAgentDefaultMode } from '@/renderer/pages/guid/hooks/agentSelectionUtils';
 
 describe('agentSelectionUtils', () => {
   describe('getAgentPreferenceKey', () => {

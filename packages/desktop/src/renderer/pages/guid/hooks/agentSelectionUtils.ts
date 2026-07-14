@@ -46,10 +46,13 @@ export async function saveAionrsDefaultModel(provider_id: string, use_model: str
 
 /** Resolve the config key used to persist per-agent preferences. */
 export function getAgentPreferenceKey(
-  agent: {
-    agent_source?: AgentSource;
-    id?: string;
-  } | null | undefined,
+  agent:
+    | {
+        agent_source?: AgentSource;
+        id?: string;
+      }
+    | null
+    | undefined,
   fallbackKey: string
 ): string {
   if (agent?.agent_source === 'custom' && agent.id) {
@@ -60,11 +63,14 @@ export function getAgentPreferenceKey(
 
 /** Resolve the full-auto default mode for a custom ACP agent row. */
 export function getCustomAgentDefaultMode(
-  agent: {
-    agent_source?: AgentSource;
-    backend?: string;
-    yolo_id?: string;
-  } | null | undefined
+  agent:
+    | {
+        agent_source?: AgentSource;
+        backend?: string;
+        yolo_id?: string;
+      }
+    | null
+    | undefined
 ): string | undefined {
   if (agent?.agent_source !== 'custom') {
     return undefined;

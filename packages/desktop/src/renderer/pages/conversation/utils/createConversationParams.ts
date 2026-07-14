@@ -182,7 +182,9 @@ export async function buildCliAgentParams(agent: AgentMetadata, workspace: strin
   const fallbackMode = agent.agent_source === 'custom' ? agent.yolo_id || getFullAutoMode(agent.backend) : undefined;
   const preferredMode = await resolvePreferredMode(agentKey, configKey, fallbackMode);
   const preferredAcpModelId =
-    type === 'acp' ? await resolvePreferredAcpModelId(agentKey, configKey, agent.agent_source === 'custom' ? agent.id : undefined) : undefined;
+    type === 'acp'
+      ? await resolvePreferredAcpModelId(agentKey, configKey, agent.agent_source === 'custom' ? agent.id : undefined)
+      : undefined;
 
   let model: TProviderWithModel;
   if (type === 'aionrs') {

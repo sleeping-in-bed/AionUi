@@ -458,10 +458,7 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
       }
 
       const rect = scrubberTrackRef.current.getBoundingClientRect();
-      const nextThumbTop = Math.min(
-        Math.max(clientY - rect.top - scrubberDragOffsetRef.current, 0),
-        maxThumbTravel
-      );
+      const nextThumbTop = Math.min(Math.max(clientY - rect.top - scrubberDragOffsetRef.current, 0), maxThumbTravel);
       scrollerEl.scrollTop = (nextThumbTop / maxThumbTravel) * maxScrollTop;
       updateScrollScrubber(scrollerEl);
     },
@@ -736,7 +733,10 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
           aria-controls='message-list-scroller'
           aria-orientation='vertical'
           aria-valuemin={0}
-          aria-valuemax={Math.max((scrollerElRef.current?.scrollHeight ?? 0) - (scrollerElRef.current?.clientHeight ?? 0), 0)}
+          aria-valuemax={Math.max(
+            (scrollerElRef.current?.scrollHeight ?? 0) - (scrollerElRef.current?.clientHeight ?? 0),
+            0
+          )}
           aria-valuenow={Math.round(scrollerElRef.current?.scrollTop ?? 0)}
           className='absolute left-2px right-2px rounded-full shadow-sm'
           onPointerDown={handleScrubberThumbPointerDown}

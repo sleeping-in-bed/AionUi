@@ -10,14 +10,16 @@ import { useAcpMessage } from '@/renderer/pages/conversation/platforms/acp/useAc
 import { getConversationOrNull } from '@/renderer/pages/conversation/utils/conversationCache';
 import type { IResponseMessage } from '@/common/adapter/ipcBridge';
 
-const { addOrUpdateMessageMock, responseStreamOnMock, responseStreamHandlerRef, getUsageInvokeMock } = vi.hoisted(() => ({
-  addOrUpdateMessageMock: vi.fn(),
-  responseStreamOnMock: vi.fn(),
-  responseStreamHandlerRef: {
-    current: undefined as ((message: IResponseMessage) => void) | undefined,
-  },
-  getUsageInvokeMock: vi.fn(),
-}));
+const { addOrUpdateMessageMock, responseStreamOnMock, responseStreamHandlerRef, getUsageInvokeMock } = vi.hoisted(
+  () => ({
+    addOrUpdateMessageMock: vi.fn(),
+    responseStreamOnMock: vi.fn(),
+    responseStreamHandlerRef: {
+      current: undefined as ((message: IResponseMessage) => void) | undefined,
+    },
+    getUsageInvokeMock: vi.fn(),
+  })
+);
 
 vi.mock('@/renderer/pages/conversation/Messages/hooks', () => ({
   useAddOrUpdateMessage: () => addOrUpdateMessageMock,

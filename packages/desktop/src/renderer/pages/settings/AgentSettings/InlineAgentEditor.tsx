@@ -68,7 +68,9 @@ const CUSTOM_AGENT_BACKEND_OPTIONS: Array<{ value: CustomAgentBackend; label: st
 
 function normalizeCustomAgentBackend(value: string | undefined): CustomAgentBackend | undefined {
   if (!value) return undefined;
-  return CUSTOM_AGENT_BACKEND_OPTIONS.some((option) => option.value === value) ? (value as CustomAgentBackend) : undefined;
+  return CUSTOM_AGENT_BACKEND_OPTIONS.some((option) => option.value === value)
+    ? (value as CustomAgentBackend)
+    : undefined;
 }
 
 /** Parse a space-separated argument string into an array, respecting quotes. */

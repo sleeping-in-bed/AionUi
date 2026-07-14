@@ -438,7 +438,9 @@ export const useGuidAgentSelection = ({
     const configKey = is_presetAgent ? backend : getAgentPreferenceKey(selectedDetectedAgent, backend);
 
     const config = configService.get('acp.config');
-    const preferred = (config?.[configKey as string] as Record<string, unknown>)?.preferredModelId as string | undefined;
+    const preferred = (config?.[configKey as string] as Record<string, unknown>)?.preferredModelId as
+      | string
+      | undefined;
     if (preferred) {
       _setSelectedAcpModel(preferred);
       return;
@@ -477,8 +479,7 @@ export const useGuidAgentSelection = ({
     // Reset to the backend's actual default (from handshake.available_modes),
     // not the literal 'default' — codex/opencode/cursor don't have that value.
     const fallbackMode =
-      customDefaultMode ||
-      resolveDefaultMode(backend, availableAgentsData as unknown as AgentMetadata[] | undefined);
+      customDefaultMode || resolveDefaultMode(backend, availableAgentsData as unknown as AgentMetadata[] | undefined);
     _setSelectedMode(fallbackMode);
     if (!backend) return;
 
